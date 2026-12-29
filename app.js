@@ -212,7 +212,7 @@ function brief(){
 }
 function download(blob,file){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='3dlayer-'+design.id+'-'+file;
+  a.href=URL.createObjectURL(blob);a.download='3d-layerweb-'+design.id+'-'+file;
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 const json=(data,file)=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),file);
@@ -243,7 +243,7 @@ $('#download-request').onclick=()=>json(orderDetails(),'order-request.json');
 $('#order-form').onsubmit=e=>{
   e.preventDefault();
   const d=orderDetails();
-  openWhatsApp(['Hi 3dlayer! I’m '+d.customerName+'. Could I get a quote for this print?',
+  openWhatsApp(['Hi 3d layerweb! I’m '+d.customerName+'. Could I get a quote for this print?',
     d.product+' × '+d.quantity,'Text: '+(d.customText||'None'),'Font: '+d.font,
     'Base: '+d.baseColor,'Lettering: '+d.letteringColor,'Decoration: '+d.decoration,
     'Size: '+d.dimensions,d.notes&&'Notes: '+d.notes]);

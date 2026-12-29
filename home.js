@@ -15,7 +15,7 @@ $('#custom-order').onsubmit=e=>{
   e.preventDefault();
   const idea=$('#idea').value.trim(),city=$('#city').value.trim();
   if(!idea){$('#idea').focus();return}
-  openWhatsApp(['Hi 3dlayer! Could I get a quote for a custom print?',idea,
+  openWhatsApp(['Hi 3d layerweb! Could I get a quote for a custom print?',idea,
     'Quantity: '+$('#quantity').value,city&&'Delivery city: '+city]);
 };
 
