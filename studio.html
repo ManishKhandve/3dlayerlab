@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalize a 3D printed gift with your own words, colors and details. Preview it and save your design.">
+  <title>3dlayer — Design studio</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="assets/sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="assets/opentype.min.js" defer></script>
+  <script type="module" src="app.js?v=3"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./" aria-label="3dlayer home"><img src="mark.svg" alt="">3dlayer</a>
+      <nav>
+        <button id="help" aria-label="How it works"><i data-icon="help"></i><span>How it works</span></button>
+        <button id="library"><i data-icon="heart"></i>My designs<span id="count" hidden></span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="studio">
+    <section class="viewer" aria-label="3D preview">
+      <canvas tabindex="0" id="model-canvas" aria-label="Drag or use the arrow keys to rotate the model. Use plus and minus to zoom."></canvas>
+      <div class="view-top">
+        <span class="live"><i data-icon="cube"></i>3D preview</span>
+        <button id="expand" class="circle" title="Expand preview" aria-label="Expand preview"><i data-icon="expand"></i></button>
+      </div>
+      <div class="view-bottom">
+        <span class="drag"><i data-icon="orbit"></i>Drag to rotate</span>
+        <div class="tools">
+          <button id="minus" title="Zoom out" aria-label="Zoom out"><i data-icon="minus"></i></button>
+          <button id="plus" title="Zoom in" aria-label="Zoom in"><i data-icon="plus"></i></button>
+          <button id="reset" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i></button>
+        </div>
+      </div>
+      <div id="loading" role="status">Loading preview…</div>
+    </section>
+    <div class="picker">
+      <div class="picker-head"><span>Choose a design</span><a href="./#collection">View collection ↗</a></div>
+      <section id="models" aria-label="Choose a model"></section>
+    </div>
+    <section class="options" aria-label="Customize your design">
+      <div class="headline">
+        <div><h1 id="product">Desk nameplate</h1><p class="size"><i data-icon="ruler"></i><span id="dimensions"></span></p></div>
+        <button id="save" class="circle" aria-label="Save design" title="Save design" aria-pressed="false"><i data-icon="heart"></i></button>
+      </div>
+      <div class="field">
+        <label id="text-label" for="custom-text">Your text</label>
+        <div class="input"><input id="custom-text" type="text" maxlength="12" placeholder="Type a name" spellcheck="false" autocomplete="off"><span id="char-count"></span></div>
+        <small id="notice" role="status"></small>
+      </div>
+      <div class="field"><span>Font style</span><div class="choices" id="font" role="group" aria-label="Font style"></div></div>
+      <div class="field"><span>Base color <em id="base-name"></em></span><div class="swatches" id="base" role="group" aria-label="Base color"></div></div>
+      <div class="field"><span>Text color <em id="ink-name"></em></span><div class="swatches" id="ink" role="group" aria-label="Text color"></div></div>
+      <div class="field"><span>Decoration</span><div class="choices" id="icon" role="group" aria-label="Decoration"></div></div>
+      <div class="actions">
+        <button id="order" class="primary">Request print <span id="price"></span><i data-icon="arrow"></i></button>
+        <button id="export" aria-label="Download design" title="Download design"><i data-icon="download"></i></button>
+      </div>
+      <a class="special" href="./#custom">Need something different? <u>Custom orders</u></a>
+    </section>
+  </main>
+  <dialog id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <h3>Pick a model</h3><p>Choose an object below the preview. Drag to turn it around or pinch to zoom in.</p>
+    <h3>Make it yours</h3><p>Type a name or a short message, then choose your favorite font, colors and decoration. Tap the heart to save it on this device.</p>
+    <h3>Get it printed</h3><p>Download the 3D file for your own printer, or choose Request print to ask 3dlayer for a quote on WhatsApp.</p>
+  </dialog>
+  <dialog id="saved" aria-labelledby="saved-title">
+    <h2 id="saved-title">My designs</h2><p id="saved-hint"></p>
+    <div id="saved-list"></div>
+  </dialog>
+  <dialog id="files" aria-labelledby="files-title">
+    <h2 id="files-title">Download design</h2>
+    <p>Save a picture to share, a design brief with your color choices, or a 3D file for printing.</p>
+    <button id="picture"><i data-icon="image"></i>Preview image <em>PNG</em></button>
+    <button id="brief"><i data-icon="file"></i>Design brief <em>JSON</em></button>
+    <button id="stl"><i data-icon="cube"></i>3D model <em>STL</em></button>
+    <p id="export-status" role="status">STL files are single color. Check the model in your slicer before printing.</p>
+  </dialog>
+  <dialog id="request" aria-labelledby="request-title">
+    <h2 id="request-title">Request a print</h2>
+    <p id="summary"></p><p>Review the details in WhatsApp and send your message to confirm pricing and delivery.</p>
+    <form id="order-form">
+      <label>Your name<input id="name" required autocomplete="name"></label>
+      <label>Quantity<input id="quantity" type="number" min="1" max="99999" value="1" required></label>
+      <label>Notes (optional)<textarea id="notes" rows="2" placeholder="Quantity, delivery preferences…"></textarea></label>
+      <button class="primary">Continue on WhatsApp<i data-icon="arrow"></i></button>
+      <button type="button" id="download-request">Download request</button>
+    </form>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+</body>
+</html>
