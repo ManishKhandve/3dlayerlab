@@ -12,7 +12,7 @@ svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linecap:rou
 header,nav,.logo,.pill,.eyebrow,.links,.section-head,.filters,footer{display:flex;align-items:center}
 header{height:91px;position:relative;justify-content:space-between;border-bottom:1px solid #eae9e6}
 .logo{white-space:nowrap;font-weight:850;font-size:31px;letter-spacing:-1.85px;gap:9px}
-.logo img{width:36px}
+.logo img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex-shrink:0}
 nav,footer{gap:clamp(25px,3vw,50px);font-size:15px;font-weight:600}
 nav a:hover,footer a:hover,.under:hover{color:#df4b10}
 .pill{width:fit-content;justify-content:center;background:var(--black);color:white;border-radius:100px;padding:0 26px;gap:20px;font-weight:600;height:56px;transition:background .2s}
@@ -95,7 +95,7 @@ footer .logo{margin-right:auto}
   header{height:68px;gap:14px}
   .logo{font-size:23px;gap:6px;letter-spacing:-1.2px}
   .studio-prefix{display:none}
-  .logo img{width:28px}
+  .logo img{width:34px;height:34px}
   #menu{display:grid;place-items:center;height:40px;width:26px}
   nav{display:none;position:absolute;z-index:2;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 20px;border:1px solid #eee;border-radius:20px;box-shadow:0 18px 35px #0001}
   nav a{padding:14px 0}

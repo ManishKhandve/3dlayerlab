@@ -18,7 +18,7 @@ header{border-bottom:1px solid var(--line)}
 .bar,.view-top,.view-bottom,.headline{justify-content:space-between}
 .bar{height:clamp(70px,9.4vh,90px)}
 .logo{white-space:nowrap;color:#121212;text-decoration:none;font-size:30px;font-weight:850;letter-spacing:-1.8px;gap:9px}
-.logo img{width:35px}
+.logo img{width:40px;height:40px;object-fit:contain;border-radius:8px;flex-shrink:0}
 nav{gap:30px}
 nav button{font-size:14px;height:42px}
 #library{border:1px solid var(--line);border-radius:30px;padding:0 19px}
@@ -119,7 +119,7 @@ dialog .primary,#files button:not(.close){width:100%;margin-top:12px}
   .wrap{width:min(92%,650px)}
   .bar{height:65px}
   .logo{font-size:26px;gap:7px}
-  .logo img{width:30px}
+  .logo img{width:34px;height:34px}
   main{display:flex;flex-direction:column;gap:16px;margin-block:20px 0;padding-bottom:30px}
   .viewer:not(.expanded){height:clamp(252px,58vw,390px);min-height:0;position:sticky;top:0;z-index:2;border-radius:20px}
   .view-top,.view-bottom{inset:13px 15px auto}
@@ -146,7 +146,7 @@ dialog .primary,#files button:not(.close){width:100%;margin-top:12px}
 }
 @media(max-width:600px){
   .logo{font-size:22px;gap:6px;letter-spacing:-1.2px}
-  .logo img{width:26px}
+  .logo img{width:34px;height:34px}
   nav{gap:10px}
   #help span{display:none}
   #library{font-size:13px;height:36px;padding:0 12px;gap:6px}
